@@ -33,14 +33,14 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 bg-gray-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+    <section id="services" className="py-32 bg-gray-50/50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-20 leading-tight">
           <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-secondary uppercase tracking-widest font-bold text-sm mb-4 block"
+            className="text-secondary uppercase tracking-[0.2em] font-bold text-xs mb-6 block"
           >
             Domaines d'expertise
           </motion.span>
@@ -49,16 +49,17 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-4xl md:text-5xl font-bold mb-6 secondary-font"
+            className="text-4xl md:text-5xl lg:text-7xl font-bold mb-8 secondary-font"
           >
             Services Juridiques de <span className="text-secondary">Haut Niveau</span>
           </motion.h2>
+          <div className="w-24 h-1 bg-gold mx-auto mb-10 rounded-full" />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-gray-600 text-lg"
+            className="text-gray-600 text-lg md:text-xl leading-relaxed"
           >
             Nous offrons une gamme complète de services juridiques adaptés aux besoins spécifiques de chaque client, avec une approche centrée sur les résultats.
           </motion.p>

@@ -12,9 +12,9 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-24 bg-white overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+    <section id="about" className="py-32 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row items-center gap-20">
           {/* Image Side */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}

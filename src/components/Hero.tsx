@@ -5,16 +5,16 @@ import { Star, ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-32 pb-24 overflow-hidden">
       {/* Background with Overlay */}
       <div className="absolute inset-0 z-0">
         <div 
-          className="absolute inset-0 bg-cover bg-center" 
+          className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105" 
           style={{ 
             backgroundImage: "url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop')",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent lg:to-primary/20" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

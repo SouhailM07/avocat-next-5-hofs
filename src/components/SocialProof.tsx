@@ -23,40 +23,43 @@ const testimonials = [
 
 export default function SocialProof() {
   return (
-    <section className="py-24 bg-navy relative overflow-hidden">
+    <section className="py-32 bg-navy relative overflow-hidden">
       {/* Decorative background element */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-secondary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl" />
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-20">
+        <div className="text-center mb-24">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="flex justify-center mb-6"
+            className="flex justify-center mb-8"
           >
-            <div className="flex bg-white/5 p-4 rounded-2xl border border-gold/20 gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={32} className="text-secondary fill-secondary" />
-              ))}
-              <span className="text-white text-3xl font-bold ml-4">5.0</span>
+            <div className="flex bg-white/5 backdrop-blur-md p-6 rounded-3xl border border-white/10 shadow-2xl gap-2 items-center">
+              <div className="flex gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={28} className="text-secondary fill-secondary" />
+                ))}
+              </div>
+              <span className="text-white text-4xl font-black ml-4 leading-none">5.0</span>
             </div>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold text-white secondary-font mb-4"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white secondary-font mb-6"
           >
-            Ce que disent nos <span className="text-secondary">Clients</span>
+            Ce que disent nos <span className="text-secondary italic">Clients</span>
           </motion.h2>
           <motion.p
              initial={{ opacity: 0 }}
              whileInView={{ opacity: 1 }}
              viewport={{ once: true }}
-            className="text-gray-400 text-lg max-w-2xl mx-auto"
+            className="text-gray-300 text-xl max-w-2xl mx-auto leading-relaxed"
           >
-            La satisfaction de nos clients est notre plus grande fierté. Voici quelques témoignages de ceux qui nous ont fait confiance.
+            La satisfaction de nos clients est le socle de notre engagement. Découvrez les témoignages de ceux que nous avons accompagnés.
           </motion.p>
         </div>
 

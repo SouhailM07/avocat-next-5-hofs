@@ -25,39 +25,40 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled ? "glass py-3 shadow-md" : "bg-transparent py-5"
+      className={`fixed w-full z-50 transition-all duration-500 ${
+        scrolled ? "glass-nav py-3" : "bg-transparent py-6"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <div className="flex-shrink-0">
-            <a href="#" className="flex flex-col">
-              <span className={`text-2xl font-bold secondary-font ${scrolled ? "text-primary" : "text-white"}`}>
+          <div className="flex-shrink-0 pt-1">
+            <a href="#" className="flex flex-col group">
+              <span className={`text-2xl font-bold secondary-font leading-none mb-1 transition-colors ${scrolled ? "text-primary" : "text-white"}`}>
                 LAMOURI
               </span>
-              <span className={`text-[10px] uppercase tracking-[0.2em] font-medium ${scrolled ? "text-secondary" : "text-secondary"}`}>
-                Imadeddine - Avocat
+              <span className={`text-[10px] uppercase tracking-[0.3em] font-semibold transition-colors ${scrolled ? "text-secondary" : "text-secondary/90"}`}>
+                Imadeddine • Avocat
               </span>
             </a>
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-10">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-secondary ${
+                className={`text-sm font-semibold tracking-wide transition-all hover:text-secondary relative group ${
                   scrolled ? "text-primary" : "text-white"
                 }`}
               >
                 {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all group-hover:w-full" />
               </a>
             ))}
             <a
               href="#contact"
-              className="btn-primary flex items-center gap-2 text-sm"
+              className="btn-primary py-3 px-6 text-sm shadow-lg shadow-primary/10"
             >
               Prendre Rendez-vous
             </a>
