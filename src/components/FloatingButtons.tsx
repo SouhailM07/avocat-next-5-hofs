@@ -28,11 +28,11 @@ export default function FloatingButtons() {
         rel="noopener noreferrer"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        whileHover={{ scale: 1.1 }}
-        className="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow"
+        whileHover={{ scale: 1.05 }}
+        className="w-14 h-14 bg-[#25D366] text-white rounded-[var(--border-radius-base)] flex items-center justify-center shadow-sm border border-black/5 hover:shadow-lg transition-all"
         aria-label="Contact on WhatsApp"
       >
-        <MessageCircle size={32} fill="currentColor" />
+        <MessageCircle size={28} fill="currentColor" />
       </motion.a>
 
       {/* Scroll to Top */}
@@ -43,11 +43,11 @@ export default function FloatingButtons() {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.1 }}
-            className="w-14 h-14 bg-navy text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow border border-gold/30"
+            whileHover={{ scale: 1.05 }}
+            className="w-14 h-14 bg-white text-primary rounded-[var(--border-radius-base)] flex items-center justify-center shadow-sm border border-gray-200 hover:shadow-lg hover:border-gray-300 transition-all"
             aria-label="Scroll to top"
           >
-            <ArrowUp size={28} />
+            <ArrowUp size={24} />
           </motion.button>
         )}
       </AnimatePresence>

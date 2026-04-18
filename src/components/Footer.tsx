@@ -1,75 +1,92 @@
-import { Globe, MessageCircle, Phone, Mail, MapPin } from "lucide-react";
-
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+  
+  const quickLinks = [
+    { name: "Accueil", href: "#" },
+    { name: "Expertise", href: "#services" },
+    { name: "À Propos", href: "#about" },
+    { name: "Avis Clients", href: "#" },
+  ];
+
+  const legalLinks = [
+    { name: "Mentions Légales", href: "#" },
+    { name: "Politique de Confidentialité", href: "#" },
+    { name: "Honoraires", href: "#" },
+  ];
+
   return (
-    <footer className="bg-navy text-white pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Brand */}
-          <div className="col-span-1 md:col-span-1">
-            <div className="flex flex-col mb-6">
-              <span className="text-2xl font-bold secondary-font">LAMOURI</span>
-              <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-secondary">
-                Imadeddine - Avocat
+    <footer className="bg-primary text-white py-16 border-t border-white/10">
+      <div className="container-custom">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          
+          {/* Logo & Description */}
+          <div className="lg:col-span-1">
+            <a href="#" className="flex flex-col mb-6">
+              <span className="text-2xl font-bold tracking-tight text-white mb-1">
+                LAMOURI
               </span>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Cabinet juridique reconnu avec une réputation 5 étoiles, offrant des services professionnels et confidentiels à Médéa.
+              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-secondary">
+                Imadeddine • Avocat
+              </span>
+            </a>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+              Expertise juridique et défense stratégique de vos intérêts à Médéa. Nous transformons les défis complexes en solutions concrètes.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div className="col-span-1">
-            <h3 className="text-lg font-bold mb-6 secondary-font border-b border-gold pb-2 inline-block">Plan du Site</h3>
-            <ul className="space-y-4 text-sm text-gray-400">
-              <li><a href="#" className="hover:text-secondary transition-colors">Accueil</a></li>
-              <li><a href="#services" className="hover:text-secondary transition-colors">Domaines d'expertise</a></li>
-              <li><a href="#about" className="hover:text-secondary transition-colors">À propos</a></li>
-              <li><a href="#contact" className="hover:text-secondary transition-colors">Contact</a></li>
+          <div>
+            <h4 className="text-lg font-bold mb-6 text-white">Liens Utiles</h4>
+            <ul className="space-y-4">
+              {quickLinks.map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} className="text-gray-400 hover:text-secondary transition-colors text-sm font-medium">
+                    {link.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact Info */}
-          <div className="col-span-1">
-            <h3 className="text-lg font-bold mb-6 secondary-font border-b border-gold pb-2 inline-block">Coordonnées</h3>
-            <ul className="space-y-4 text-sm text-gray-400">
-              <li className="flex items-center gap-3">
-                <Phone size={16} className="text-secondary" />
-                <span>+213 773 34 48 90</span>
+          <div>
+            <h4 className="text-lg font-bold mb-6 text-white">Contact</h4>
+            <ul className="space-y-4 text-sm font-medium text-gray-400">
+              <li>
+                <span className="block text-white mb-1">Adresse</span>
+                Cité des 300 logements, Bâtiment A<br />Médéa, 26000, Algérie
               </li>
-              <li className="flex items-center gap-3">
-                <Mail size={16} className="text-secondary" />
-                <span>contact@avocat-lamouri.dz</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <MapPin size={16} className="text-secondary" />
-                <span>Médéa, Algérie</span>
+              <li>
+                <span className="block text-white mb-1">Téléphone</span>
+                <a href="tel:+213773344890" className="hover:text-secondary transition-colors">+213 773 34 48 90</a>
               </li>
             </ul>
           </div>
 
-          {/* Social Socials */}
-          <div className="col-span-1">
-            <h3 className="text-lg font-bold mb-6 secondary-font border-b border-gold pb-2 inline-block">Suivez-nous</h3>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-secondary hover:border-secondary transition-all">
-                <Globe size={18} />
-              </a>
-              <a href="https://wa.me/213773344890" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-secondary hover:border-secondary transition-all">
-                <MessageCircle size={18} />
-              </a>
-            </div>
+          {/* Legal */}
+          <div>
+            <h4 className="text-lg font-bold mb-6 text-white">Légal</h4>
+            <ul className="space-y-4">
+              {legalLinks.map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} className="text-gray-400 hover:text-secondary transition-colors text-sm font-medium">
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
+
         </div>
 
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-gray-500">
-            © {new Date().getFullYear()} Cabinet Lamouri Imadeddine. Tous droits réservés.
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-500 text-sm font-medium text-center md:text-left">
+            &copy; {currentYear} Cabinet d'Avocat Lamouri Imadeddine. Tous droits réservés.
           </p>
-          <div className="flex gap-6 text-xs text-gray-500">
-            <a href="#" className="hover:text-white transition-colors">Mentions légales</a>
-            <a href="#" className="hover:text-white transition-colors">Confidentialité</a>
-          </div>
+          <p className="text-gray-500 text-sm font-medium">
+            Conçu avec <span className="text-secondary">&hearts;</span> en Algérie
+          </p>
         </div>
       </div>
     </footer>

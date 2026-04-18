@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
@@ -10,7 +10,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -26,39 +26,38 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed w-full z-50 transition-all duration-500 ${
-        scrolled ? "glass-nav py-3" : "bg-transparent py-6"
+        scrolled ? "glass-nav py-4" : "bg-transparent py-6"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-custom">
         <div className="flex justify-between items-center">
-          <div className="flex-shrink-0 pt-1">
+          <div className="flex-shrink-0">
             <a href="#" className="flex flex-col group">
-              <span className={`text-2xl font-bold secondary-font leading-none mb-1 transition-colors ${scrolled ? "text-primary" : "text-white"}`}>
+              <span className={`text-2xl font-bold tracking-tight transition-colors ${scrolled ? "text-primary" : "text-primary"}`}>
                 LAMOURI
               </span>
-              <span className={`text-[10px] uppercase tracking-[0.3em] font-semibold transition-colors ${scrolled ? "text-secondary" : "text-secondary/90"}`}>
+              <span className={`text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors ${scrolled ? "text-secondary" : "text-secondary"}`}>
                 Imadeddine • Avocat
               </span>
             </a>
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-10">
+          <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className={`text-sm font-semibold tracking-wide transition-all hover:text-secondary relative group ${
-                  scrolled ? "text-primary" : "text-white"
+                className={`text-sm font-medium tracking-wide transition-colors hover:text-secondary ${
+                  scrolled ? "text-text-secondary" : "text-text-secondary"
                 }`}
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all group-hover:w-full" />
               </a>
             ))}
             <a
               href="#contact"
-              className="btn-primary py-3 px-6 text-sm shadow-lg shadow-primary/10"
+              className="btn-primary py-2.5 px-6 text-sm"
             >
               Prendre Rendez-vous
             </a>
@@ -68,7 +67,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`${scrolled ? "text-primary" : "text-white"}`}
+              className="text-primary hover:text-secondary transition-colors"
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -83,7 +82,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-b border-gray-200 overflow-hidden"
+            className="md:hidden bg-white border-b border-gray-100 overflow-hidden"
           >
             <div className="px-4 pt-2 pb-6 space-y-1">
               {navLinks.map((link) => (
@@ -100,7 +99,7 @@ export default function Navbar() {
                 <a
                   href="#contact"
                   onClick={() => setIsOpen(false)}
-                  className="btn-primary w-full inline-block text-center"
+                  className="btn-primary w-full text-center"
                 >
                   Prendre Rendez-vous
                 </a>

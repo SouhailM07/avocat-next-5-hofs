@@ -1,30 +1,29 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 export default function Map() {
   return (
-    <section className="h-[450px] w-full bg-gray-200 relative">
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102715.71966144574!2d2.6582506390190505!3d36.265780516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128f117cbf1072d7%3A0xe53ef82bc590501f!2zTcOpZMOpYQ!5e0!3m2!1sfr!2sdz!4v1713430000000!5m2!1sfr!2sdz"
-        width="100%"
-        height="100%"
-        style={{ border: 0 }}
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        title="Localisation Cabinet Lamouri Imadeddine"
-        className="grayscale hover:grayscale-0 transition-all duration-700"
-      ></iframe>
+    <section className="relative w-full h-[500px] border-y border-gray-200 p-0 m-0">
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1 }}
+        className="w-full h-full"
+      >
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1m2!1s0x128eb8309df50269%3A0xc3afbf684aedc019!2sM%C3%A9d%C3%A9a!5e0!3m2!1sfr!2sdz!4v1709214532551!5m2!1sfr!2sdz" 
+          className="w-full h-full border-0 filter grayscale contrast-125 opacity-90"
+          allowFullScreen={true}
+          loading="lazy" 
+          referrerPolicy="no-referrer-when-downgrade"
+          title="Carte de localisation du cabinet"
+        ></iframe>
+      </motion.div>
       
-      <div className="absolute top-8 left-8 bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-xl border-l-4 border-gold hidden md:block max-w-[280px]">
-        <h3 className="text-navy font-bold text-lg mb-2 secondary-font">Notre Cabinet</h3>
-        <p className="text-gray-600 text-sm mb-4">Situé stratégiquement à Médéa pour vous servir avec proximité.</p>
-        <a 
-          href="https://maps.google.com" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="text-secondary font-bold text-xs uppercase tracking-widest hover:underline"
-        >
-          Ouvrir dans Google Maps
-        </a>
-      </div>
+      {/* Subtle overlay to fade edges or enforce styling */}
+      <div className="absolute inset-0 pointer-events-none mix-blend-overlay bg-primary/5"></div>
     </section>
   );
 }
