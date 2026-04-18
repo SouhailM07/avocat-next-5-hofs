@@ -4,7 +4,6 @@ import SocialProof from "@/components/SocialProof";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
-import Map from "@/components/Map";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 
@@ -17,7 +16,6 @@ export default function Home() {
       <Services />
       <About />
       <Contact />
-      <Map />
       <Footer />
       <FloatingButtons />
     </main>
